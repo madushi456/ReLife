@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReLife Web Page</title>
+    
+    <style>
+        html {
+    scroll-behavior: smooth;
+}
+        
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #eafaf1;
+        }
+
+       
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo h2 {
+            color: #27ae60;
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        
+        .nav-links a {
+            text-decoration: none; 
+            color: #333;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #27ae60;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+       
+        .btn-outline {
+            border: 2px solid #27ae60;
+            color: #27ae60;
+            padding: 8px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .btn-outline:hover {
+            background-color: #27ae60;
+            color: white;
+        }
+
+        .search-icon {
+            font-size: 20px;
+            cursor: pointer;
+        }
+        /* --- Video Background Section CSS --- */
+.hero-video-section {
+    position: relative;
+    height: 80vh;
+    width: 100%;
+    display: flex;
+    align-items: center; 
+    justify-content: center;
+    overflow: hidden;
+}
+
+.background-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    z-index: -2; 
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); 
+    z-index: -1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1; 
+    text-align: center;
+    color: white;
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: 50px;
+    color: white;
+    margin-bottom: 20px;
+    letter-spacing: 2px; 
+}
+
+.hero-content p {
+    font-size: 20px;
+    margin-bottom: 30px;
+    color: #e0e0e0;
+}
+
+.btn-watch {
+    display: inline-block;
+    border: 2px solid white;
+    color: white;
+    padding: 12px 30px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 18px;
+    border-radius: 30px; 
+    transition: 0.3s;
+}
+
+.btn-watch:hover {
+    background-color: white;
+    color: #333; 
+}
+/* --- How It Works Section CSS --- */
+.how-it-works-sec {
+    padding: 70px 20px;
+    background-color: white; 
+    text-align: center;
+}
+
+.sec-title {
+    font-size: 36px;
+    color:#1b5e20;
+    margin-bottom: 50px;
+}
+
+.steps-container {
+    display: flex;
+    justify-content: center;
+    gap: 60px; 
+    flex-wrap: wrap; 
+}
+
+.step-box {
+    max-width: 250px;
+    text-align: center;
+}
+
+
+.bounce-icon {
+    font-size: 60px;
+    margin-bottom: 20px;
+    
+    animation: bounceEffect 2s infinite ease-in-out; 
+}
+
+
+.step-box:nth-child(2) .bounce-icon {
+    animation-delay: 0.3s;
+}
+.step-box:nth-child(3) .bounce-icon {
+    animation-delay: 0.6s;
+}
+
+
+@keyframes bounceEffect {
+    0%, 100% {
+        transform: translateY(0); 
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.step-box p {
+    font-size: 18px;
+    color: #555; 
+    font-weight: 500;
+    line-height: 1.4;
+}
+/* --- How to Use Section CSS --- */
+.use-section {
+    padding: 80px 40px;
+    background-color: #f9f9f9; 
+    text-align: center;
+}
+
+.card-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px; 
+    flex-wrap: wrap; 
+    margin-top: 40px;
+}
+
+
+.use-card {
+    background-color: white;
+    padding: 40px 30px;
+    width: 280px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); 
+    transition: all 0.3s ease; 
+    border-bottom: 4px solid transparent; 
+    position: relative;
+}
+
+
+.use-card:hover {
+    transform: translateY(-10px); 
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    border-bottom: 4px solid #27ae60;   }
+
+
+.step-number {
+    font-size: 50px;
+    font-weight: 800;
+    color: rgba(39, 174, 96, 0.1); 
+    position: absolute;
+    top: 10px;
+    right: 20px;
+}
+
+.use-card h3 {
+    color: #1b5e20;
+    font-size: 22px;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.use-card p {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.5;
+}
+/* --- Login & Sign Up Section CSS --- */
+.auth-section {
+    padding: 80px 20px;
+    background-color:  #eafaf1;
+    text-align: center;
+}
+
+.auth-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px; 
+    flex-wrap: wrap; 
+    max-width: 900px;
+    margin: 0 auto;
+    margin-top: 40px;
+}
+
+.auth-box {
+    background-color: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 400px;
+    border-top: 5px solid #27ae60; }
+
+
+.outline-box {
+    border-top: 5px solid #1b5e20;
+}
+
+.auth-box h3 {
+    color: #1b5e20;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.auth-box p {
+    color: #666;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.auth-form input {
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.auth-form input:focus {
+    border-color:#27ae60;
+    box-shadow: 0 0 5px rgba(39, 174, 96, 0.3);
+}
+
+.btn-submit {
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.btn-submit:hover {
+    background-color: #1b5e20;
+}
+/* --- Step-by-Step Process Section CSS --- */
+.swap-process-section {
+    padding: 80px 20px;
+    background-color: white;
+}
+
+.process-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.process-step {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    margin-bottom: 80px;
+}
+
+
+.reverse-step {
+    flex-direction: row-reverse;
+}
+
+.step-image {
+    width: 50%;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); 
+    transition: 0.3s;
+}
+
+.step-image:hover {
+    transform: scale(1.02); 
+}
+
+.step-details {
+    width: 50%;
+}
+
+.step-badge {
+    background-color: #27ae60;
+    color: white;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.step-details h3 {
+    font-size: 28px;
+    color: #1b5e20;
+    margin-bottom: 15px;
+}
+
+.step-details p {
+    font-size: 18px;
+    color: #555;
+    line-height: 1.6;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .process-step, .reverse-step {
+        flex-direction: column; 
+        text-align: center;
+        gap: 30px;
+        margin-bottom: 50px;
+    }
+    
+    .step-image, .step-details {
+        width: 100%; 
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <h2>ReLife</h2>
+        </div>
+
+        <nav class="nav-links">
+            <a href="#">HOME</a>
+            <a href="#">BROWSE <span>&#711;</span></a>
+            <a href="#">ABOUT</a>
+            <a href="#">CONTACT</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="#signup" class="btn-outline">JOIN NOW</a>
+            <span class="search-icon">🔍</span>
+        </div>
+    </header>
+    <section class="hero-video-section">
+    <video class="background-video" autoplay loop muted playsinline>
+        <source src="C:\Users\ASUS\OneDrive\Desktop\assignment\IP\my web page\Green Bold Nature Video.mp4" type="video/mp4">
+    </video>
+    
+    <div class="video-overlay"></div>
+
+    <div class="hero-content">
+        <h1>WHAT IS RELIFE?</h1>
+        <p>Exchange what you need with 100% confidence, without spending any money.</p>
+        <a href="#" class="btn-watch">▶ WATCH HERE</a>
+    </div>
+</section>
+<section class="how-it-works-sec">
+    <h2 class="sec-title">How ReLife Works</h2>
+    
+    <div class="steps-container">
+        <div class="step-box">
+            <div class="bounce-icon">🔍</div>
+            <p>Find an item you love and send a swap request.</p>
+        </div>
+
+        <div class="step-box">
+            <div class="bounce-icon">🛡️</div>
+            <p>Items are verified at our ReLife Hub for your safety.</p>
+        </div>
+
+        <div class="step-box">
+            <div class="bounce-icon">🚚</div>
+            <p>Get your new item delivered securely to your doorstep.</p>
+        </div>
+    </div>
+</section>
+<section class="signup-section" id="signup">
+    <h2 class="sec-title">Get Started in 4 Easy Steps</h2>
+    
+    <div class="card-container">
+        <div class="use-card">
+            <div class="step-number">01</div>
+            <h3>Join ReLife</h3>
+            <p>Create your free account and join our eco-friendly community.</p>
+        </div>
+
+        <div class="use-card">
+            <div class="step-number">02</div>
+            <h3>List Your Item</h3>
+            <p>Take a photo of the item you want to swap and upload the details.</p>
+        </div>
+
+        <div class="use-card">
+            <div class="step-number">03</div>
+            <h3>Make a Match</h3>
+            <p>Browse items and send a request to swap with something you love.</p>
+        </div>
+
+        <div class="use-card">
+            <div class="step-number">04</div>
+            <h3>Safe Exchange</h3>
+            <p>Meet at a ReLife Hub or use our delivery to get your new item.</p>
+        </div>
+    </div>
+</section>
+<section class="swap-process-section">
+    <h2 class="sec-title">How do I exchange items?</h2>
+    
+    <div class="process-container">
+        <div class="process-step">
+            <img src="guitar.png" alt="Upload Item" class="step-image">
+            <div class="step-details">
+                <span class="step-badge">Step 1</span>
+                <h3>Enter your item</h3>
+                <p>Take a clear photo of the item you wish to exchange and add it to ReLife along with a brief description..</p>
+            </div>
+        </div>
+
+        <div class="process-step reverse-step">
+            <img src="select.jpg" alt="Upload Item" class="step-image">
+            <div class="step-details">
+                <span class="step-badge">Step 2</span>
+                <h3>Select a suitable product.</h3>
+                <p>Find the items you want from those listed by others and send them a swap request.</p>
+            </div>
+        </div>
+
+        <div class="process-step">
+            <img src="exchange.jpg" alt="Swap Success" class="step-image">
+            <div class="step-details">
+                <span class="step-badge">Step 3</span>
+                <h3>Complete the exchange.</h3>
+                <p>Once both parties have agreed, securely exchange the items via one of our ReLife centers or a courier service.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="auth-section" id="signup">
+    <h2 class="sec-title">Join or Login to ReLife</h2>
+    
+    <div class="auth-container">
+        <div class="auth-box">
+            <h3>Sign In</h3>
+            <p>Log in if you already have an account..</p>
+            <form class="auth-form" action="#" method="POST">
+                <input type="email" placeholder="Email Address " required>
+                <input type="password" placeholder="Password " required>
+                <button type="submit" class="btn-submit">Login</button>
+            </form>
+        </div>
+
+        <div class="auth-box outline-box">
+            <h3>Sign Up</h3>
+            <p>Create a new account and join us..</p>
+            <form class="auth-form" action="#" method="POST">
+                <input type="text" placeholder="Full Name " required>
+                <input type="email" placeholder="Email Address " required>
+                <input type="password" placeholder="Password " required>
+                <button type="submit" class="btn-submit">Create Account</button>
+            </form>
+        </div>
+    </div>
+</section>
+</body>
+
+</html>
